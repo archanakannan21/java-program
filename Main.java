@@ -1,32 +1,28 @@
-import java.util.*;
-class Main {
-    static int fact(int n) {
-        if(n==0) return 1;
-        return n*fact(n-1);
+class Subscription {
+    String name, plan;
+    int days;
+    double amount;
+    Subscription(String n, int d, String p) {
+        name = n;
+        days = d;
+        plan = p;
+        if (plan.equals("Basic"))
+            amount = days * 80;
+        else
+            amount = days * 120;
     }
+    void display() {
+        System.out.println(name + " : " + amount);
+    }
+}
+class Main {
     public static void main(String[] args) {
-        Scanner sc=new Scanner(System.in);
-        int n=sc.nextInt(), t=n, s=0, r=0, c=0, a=0;
-
-        while(t>0) {
-            int d=t%10;
-            s+=d;
-            r=r*10+d;
-            a+=d*d*d;
-            c++;
-            t/=10;
-        }
-        System.out.println("Sum: "+s);
-        System.out.println("Reverse: "+r);
-        System.out.println("Count: "+c);
-        System.out.println("Palindrome: "+(n==r?"Yes":"No"));
-        System.out.println("Armstrong: "+(n==a?"Yes":"No"));
-
-        int p=1;
-        for(int i=2;i<n;i++)
-            if(n%i==0) p=0;
-
-        System.out.println("Prime: "+(n>1&&p==1?"Yes":"No"));
-        System.out.println("Factorial: "+fact(s));
+        Subscription s1 = new Subscription("Arun", 7, "Basic");
+        Subscription s2 = new Subscription("Meera", 10, "Basic");
+        Subscription s3 = new Subscription("Ravi", 20, "Premium");
+        s1.display();
+        s2.display();
+        s3.display();
+        System.out.println("Highest Payer: " + s3.name);
     }
 }
